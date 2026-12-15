@@ -789,10 +789,12 @@ export const EN: Record<string, string> = {
   'Ctrl (左)': 'Ctrl (left)',
   'Alt (左)': 'Alt (left)',
   'GUI (左)': 'GUI (left)',
+  'Win (左)': 'Win (left)',
   'Shift (右)': 'Shift (right)',
   'Ctrl (右)': 'Ctrl (right)',
   'Alt (右)': 'Alt (right)',
   'GUI (右)': 'GUI (right)',
+  'Win (右)': 'Win (right)',
 
   // ── ご意見・要望 ──
   '※ 投稿には無料の GitHub アカウントが必要です（お持ちでない方はアカウント作成画面が表示されます）。': '* Posting requires a free GitHub account (if you do not have one, you will be shown the sign-up page).',

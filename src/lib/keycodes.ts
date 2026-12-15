@@ -1,5 +1,6 @@
 import { t, tk, getLang } from './i18n';
 import { displayName } from './names';
+import { guiName, isWindowsPlatform } from './platform';
 // QMK キーコード定義（よく使うキーのみ）
 
 export interface KeycodeEntry {
@@ -347,8 +348,8 @@ const JIS_CHAR_MAP: Record<number, string> = {
 };
 
 const MOD_NAMES: Record<number, string> = {
-  0x01: 'Ctrl', 0x02: 'Sft', 0x04: 'Alt', 0x08: 'GUI',
-  0x11: 'RCtrl', 0x12: 'RSft', 0x14: 'RAlt', 0x18: 'RGUI',
+  0x01: 'Ctrl', 0x02: 'Sft', 0x04: 'Alt', 0x08: guiName(),          // Windows では Win（platform.ts）
+  0x11: 'RCtrl', 0x12: 'RSft', 0x14: 'RAlt', 0x18: 'R' + guiName(),
 };
 
 function baseLabel(kc: number): string {
@@ -374,7 +375,7 @@ export function findKeycode(code: number): KeycodeEntry {
     if (m & 0x01) parts.push(right ? 'RCtrl' : 'Ctrl');
     if (m & 0x02) parts.push(right ? 'RSft'  : 'Sft');
     if (m & 0x04) parts.push(right ? 'RAlt'  : 'Alt');
-    if (m & 0x08) parts.push(right ? 'RGUI'  : 'GUI');
+    if (m & 0x08) parts.push((right ? 'R' : '') + guiName());
     const modStr = parts.join('+');
     const kcName = baseLabel(kc);
     const label  = `${modStr}(${kcName})`;
@@ -474,7 +475,7 @@ export function getKeyCapLabel(code: number, layout: KeyLayout): string {
     const tapCh = (layout === 'JIS' && JIS_CHAR_MAP[kc] !== undefined)
       ? JIS_CHAR_MAP[kc]
       : (codeMap.get(kc)?.label ?? `0x${kc.toString(16)}`);
-    const bits = [[0x01, 'Ctrl', 'C'], [0x02, 'Sft', 'S'], [0x04, 'Alt', 'A'], [0x08, 'GUI', 'G']] as const;
+    const bits = [[0x01, 'Ctrl', 'C'], [0x02, 'Sft', 'S'], [0x04, 'Alt', 'A'], [0x08, guiName(), isWindowsPlatform() ? 'W' : 'G']] as const;
     const on = bits.filter(([b]) => mod & b);
     // 3つ以上は2つずつ改行する（例: C+S / A+G）。右側の修飾キーは先頭に「R:」
     const short = on.map(([, , s]) => s);
@@ -506,7 +507,7 @@ function modBitsToJa(mod: number): string {
   if (mod & 0x01) parts.push(pre + 'Ctrl');
   if (mod & 0x02) parts.push(pre + 'Shift');
   if (mod & 0x04) parts.push(pre + 'Alt');
-  if (mod & 0x08) parts.push(pre + 'GUI(⌘)');
+  if (mod & 0x08) parts.push(pre + (isWindowsPlatform() ? 'Win' : 'GUI(⌘)'));
   return parts.join('+');
 }
 

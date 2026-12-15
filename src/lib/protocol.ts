@@ -2,6 +2,7 @@
 
 import type { ModelKey } from '../layouts';
 import { t, tk } from './i18n';
+import { guiName, isWindowsPlatform } from './platform';
 
 export const KEYBALL_VID = 0x5957;
 export const KEYBALL_USAGE_PAGE = 0xFF60;
@@ -473,11 +474,11 @@ export const MOD_TAP_MODS = [
   { value: 0x02, label: tk('Shift (左)') },
   { value: 0x01, label: tk('Ctrl (左)') },
   { value: 0x04, label: tk('Alt (左)') },
-  { value: 0x08, label: tk('GUI (左)') },
+  { value: 0x08, label: isWindowsPlatform() ? tk('Win (左)') : tk('GUI (左)') },   // Windows では Win（platform.ts）
   { value: 0x12, label: tk('Shift (右)') },
   { value: 0x11, label: tk('Ctrl (右)') },
   { value: 0x14, label: tk('Alt (右)') },
-  { value: 0x18, label: tk('GUI (右)') },
+  { value: 0x18, label: isWindowsPlatform() ? tk('Win (右)') : tk('GUI (右)') },
 ] as const;
 
 // MODS（修飾＋キー同時送信）キーコード: 0x0100 | (mod5 << 8) | kc
@@ -494,7 +495,7 @@ export const MODIFIER_BITS = [
   { bit: 0x01, label: 'Ctrl' },
   { bit: 0x02, label: 'Shift' },
   { bit: 0x04, label: 'Alt' },
-  { bit: 0x08, label: 'GUI' },
+  { bit: 0x08, label: guiName() },   // Windows では Win（platform.ts）
 ] as const;
 export const MOD_RIGHT_BIT = 0x10;
 
